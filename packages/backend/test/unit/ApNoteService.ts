@@ -194,4 +194,25 @@ describe('ApNoteService', () => {
 			expect(noteCreate.mock.calls[0][1].files).toHaveLength(3);
 		});
 	});
+
+	describe('validateNote', () => {
+		const baseNote = {
+			id: 'https://remote.test/notes/1',
+			type: 'Note',
+		};
+
+		test('attributedTo が署名 actor と一致すれば通す', () => {
+			const note = { ...baseNote, attributedTo: actor.uri };
+
+			expect(apNoteService.validateNote(note as never, baseNote.id, actor)).toBeNull();
+		});
+
+		test('同一ホストの別ユーザーを attributedTo にしたノートは拒否する', () => {
+			const note = { ...baseNote, attributedTo: 'https://remote.test/users/bob' };
+			const error = apNoteService.validateNote(note as never, baseNote.id, actor);
+
+			expect(error).not.toBeNull();
+			expect(error?.message).toContain('attribution does not match');
+		});
+	});
 });

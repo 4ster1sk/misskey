@@ -159,6 +159,10 @@ export class ApOutboxFetchService implements OnModuleInit {
 							this.logger.info('skip: malformed createdAt');
 							continue;
 						}
+						if (renote.userHost === null && renote.localOnly) {
+							this.logger.info('skip: invalid actor for this activity');
+							continue;
+						}
 						if (!await this.noteEntityService.isVisibleForMe(renote, user.id)) {
 							this.logger.info('skip: invalid actor for this activity');
 							continue;
@@ -189,7 +193,10 @@ export class ApOutboxFetchService implements OnModuleInit {
 					}
 					const fetch = await this.apNoteService.fetchNote(activity.object);
 					if (fetch) continue;
-					await this.apNoteService.createNote(activity.object, undefined, undefined, true);
+					// 帰属先を outbox の持ち主に束縛する。activity.actor は上で user.uri と一致確認済みのため、
+					// userを渡すことでvalidateNoteが同ホストの他ユーザ名義ノートを弾ける (なりすまし防止)。
+					// 上のAnnounce経路は第三者のノートを取得するため意図的に不変。
+					await this.apNoteService.createNote(activity.object, user, undefined, true);
 				}
 			} catch (err) {
 				//リモートのリモートが落ちてるなどで止まるとほかが見れなくなってしまうので再スローしない
