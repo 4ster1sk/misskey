@@ -41,5 +41,11 @@ describe('API', () => {
 
 		const res2 = await cli.request('users/show', { userIds: ['xxxxxxxx'] });
 		expectTypeOf(res2).toEqualTypeOf<Misskey.entities.UserDetailed[]>();
+
+		const res3 = await cli.request('users/show', { userId: 'xxxxxxxx', detailed: false });
+		expectTypeOf(res3).toEqualTypeOf<Misskey.entities.UserLite>();
+
+		const res4 = await cli.request('users/show', { userIds: ['xxxxxxxx'], detailed: false });
+		expectTypeOf(res4).toEqualTypeOf<Misskey.entities.UserLite[]>();
 	});
 });
