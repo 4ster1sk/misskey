@@ -16,7 +16,7 @@ import { ChannelEntityService } from '@/core/entities/ChannelEntityService.js';
 import type { ChannelFavoritesRepository, ChannelFollowingsRepository, ChannelMutingRepository, ChannelsRepository, DriveFilesRepository, MiChannel, MiNote, NotesRepository } from '@/models/_.js';
 import type { DriveFileEntityService } from '@/core/entities/DriveFileEntityService.js';
 import type { NoteEntityService } from '@/core/entities/NoteEntityService.js';
-import type { IdService } from '@/core/IdService.js';
+import { IdService } from '@/core/IdService.js';
 import { genAidx } from '@/misc/id/aidx.js';
 
 
