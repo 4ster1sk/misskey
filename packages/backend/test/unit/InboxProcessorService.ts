@@ -39,7 +39,7 @@ describe('Inbox LD signature verification', () => {
 		vi.spyOn(httpSignature, 'verifySignature').mockReturnValue(true);
 		const performActivity = vi.fn();
 		const inbox = new InboxProcessorService(...[
-			{ enableStatsForFederatedInstances: false },
+			{ enableStatsForFederatedInstances: false, receiveSuspendedSoftware: [] },
 			{
 				toPuny: (host: string) => host,
 				isFederationAllowedHost: () => true,
