@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import { In } from 'typeorm';
 import type { Config } from '@/config.js';
-import type { MiChannel, MiDriveFile, MiMeta } from '@/models/_.js';
+import type { MiDriveFile, MiMeta } from '@/models/_.js';
 import { ChannelEntityService } from '@/core/entities/ChannelEntityService.js';
 import type { ChannelFavoritesRepository, ChannelFollowingsRepository, ChannelMutingRepository, ChannelsRepository, DriveFilesRepository, MiChannel, MiNote, NotesRepository } from '@/models/_.js';
 import type { DriveFileEntityService } from '@/core/entities/DriveFileEntityService.js';
