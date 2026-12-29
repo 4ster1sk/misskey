@@ -6,7 +6,7 @@
 import * as assert from 'node:assert';
 import { setTimeout } from 'node:timers/promises';
 import { describe, beforeAll, test } from 'vitest';
-import { api, signup, uploadUrl } from '../utils.js';
+import { api, signup, uploadFile } from '../utils.js';
 import type * as misskey from 'misskey-js';
 
 describe('users/notify/list', () => {
@@ -173,7 +173,7 @@ describe('users/notify/list', () => {
 		assert.strictEqual(noteNotifsBefore.length, 0, 'ファイルなし投稿で通知が来てしまった');
 
 		// --- ケース2: ファイル付き投稿 → 通知が来ること ---
-		const file = await uploadUrl(bob, 'https://raw.githubusercontent.com/misskey-dev/misskey/develop/packages/backend/test/resources/192.jpg');
+		const file = (await uploadFile(bob)).body!;
 
 		const fileNoteRes = await api('notes/create', {
 			fileIds: [file.id],

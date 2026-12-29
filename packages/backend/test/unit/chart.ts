@@ -7,8 +7,6 @@ process.env.NODE_ENV = 'test';
 
 import * as assert from 'assert';
 import { describe, beforeEach, afterEach, afterAll, test, vi } from 'vitest';
-import * as lolex from '@sinonjs/fake-timers';
-import type { Mocked } from 'vitest';
 import { DataSource } from 'typeorm';
 import * as Redis from 'ioredis';
 import TestChart from '@/core/chart/charts/test.js';
